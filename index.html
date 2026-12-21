@@ -49,7 +49,9 @@ a:hover{color:#0956c6}
 .rose{position:absolute;right:26px;bottom:92px;width:56px;transform:rotate(-11deg)}
 .h{font-size:21px}
 .meta{margin:8px 0 0;letter-spacing:.14em;color:#45443e}
-.socials{margin:8px 0 0;display:flex;gap:24px}
+.socials{margin:10px 0 0;display:flex;gap:18px;align-items:center}
+.ico{color:#0956c6;display:inline-flex;line-height:0}
+.ico:hover{color:#010101}
 .form{width:84%;margin-top:26px}
 .fld{width:100%;background:transparent;border:0;border-bottom:1px solid #9b9b92;padding:11px 0;
      color:#010101;font-family:inherit;font-size:12px;letter-spacing:.06em;min-height:44px}
@@ -76,8 +78,7 @@ a:hover{color:#0956c6}
   .guitar{width:58px;margin-right:0;transform:rotate(-16deg)}
   .coffee{width:36px;margin-left:12px}
   .rose{display:none}
-  .socials{display:block}
-  .socials a{display:block}
+  .socials{gap:16px}
   .form{width:100%;margin-top:22px}
   .side{display:flex;gap:12px;align-items:flex-end}
   .side{display:block}
@@ -113,8 +114,12 @@ a:hover{color:#0956c6}
 <div class="grow">
 <div class="ser h">Follow</div>
 <p class="socials">
-<a class="lbl" style="letter-spacing:.14em" href="https://www.instagram.com/abracito.paratodos/" target="_blank" rel="noopener">Instagram</a>
-<a class="lbl" style="letter-spacing:.14em" href="https://www.facebook.com/abracito.paratodos" target="_blank" rel="noopener">Facebook</a>
+<a class="ico" href="https://www.instagram.com/abracito.paratodos/" target="_blank" rel="noopener" aria-label="Instagram">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.2"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.1" cy="6.9" r="1.05" fill="currentColor" stroke="none"/></svg>
+</a>
+<a class="ico" href="https://www.facebook.com/abracito.paratodos" target="_blank" rel="noopener" aria-label="Facebook">
+<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M14.9 8.1h-1.5a2 2 0 0 0-2 2v10.6"/><path d="M9.4 13.1h4.6"/></svg>
+</a>
 </p>
 </div>
 </div>
@@ -122,8 +127,9 @@ a:hover{color:#0956c6}
 <form class="form" action="https://formspree.io/f/xnpvglke" method="POST">
 <div class="ser h">Be there first</div>
 <label class="lbl meta" for="email" style="display:block;margin-top:6px">A special offer and your invitation to the opening party.</label>
+<input class="fld" id="name" name="name" type="text" required placeholder="Your name" autocomplete="name">
 <div class="side">
-<input class="fld" id="email" name="email" type="email" required placeholder="Your email">
+<input class="fld" id="email" name="email" type="email" required placeholder="Your email" autocomplete="email">
 <button class="go" type="submit">Sign me up</button>
 </div>
 <input type="hidden" name="_subject" value="Abracito — nuevo registro de apertura">
