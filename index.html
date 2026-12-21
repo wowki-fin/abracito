@@ -24,14 +24,15 @@
 @font-face{font-family:'Optician';src:url(/assets/optician.woff2) format('woff2');font-weight:400;font-display:swap}
 @font-face{font-family:'Instrument';src:url(/assets/instrument.woff2) format('woff2');font-weight:400;font-display:swap}
 *{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;background:#5b6348;color:#010101;font-family:'Optician',system-ui,sans-serif;
-     display:flex;align-items:center;justify-content:center;padding:40px 20px}
+html{height:100%}
+body{margin:0;min-height:100%;background:#5b6348;color:#010101;font-family:'Optician',system-ui,sans-serif;
+     display:flex;align-items:flex-start;justify-content:center;padding:40px 20px}
 a{color:#010101;text-decoration:none}
 a:hover{color:#0956c6}
-.sheet{position:relative;width:100%;max-width:648px;background:#d8d8d2;
+.sheet{position:relative;width:100%;max-width:648px;margin:auto;background:#d8d8d2;
        padding:46px 54px 40px;display:flex;flex-direction:column;min-height:min(820px, calc(100vh - 80px));
-       box-shadow:0 18px 44px rgba(0,0,0,.22);overflow:hidden}
+       min-height:min(820px, calc(100dvh - 80px));
+       box-shadow:0 18px 44px rgba(0,0,0,.22)}
 .lbl{text-transform:uppercase;letter-spacing:.2em;font-size:10px;line-height:1.9}
 .ser{font-family:'Instrument',Georgia,serif;font-weight:400;letter-spacing:-.005em}
 .hero{text-align:center;padding-top:14px}
@@ -46,7 +47,7 @@ a:hover{color:#0956c6}
 .dood{flex:0 0 auto}
 .guitar{width:78px;margin-right:38px;transform:rotate(-18deg)}
 .coffee{width:44px;margin-left:32px;margin-right:0;transform:rotate(6deg)}
-.rose{position:absolute;right:26px;bottom:92px;width:56px;transform:rotate(-11deg)}
+.rose{position:absolute;right:26px;bottom:92px;width:56px;transform:rotate(-11deg);pointer-events:none}
 .h{font-size:21px}
 .meta{margin:8px 0 0;letter-spacing:.14em;color:#45443e}
 .socials{margin:10px 0 0;display:flex;gap:18px;align-items:center}
@@ -70,7 +71,7 @@ a:hover{color:#0956c6}
 @media (prefers-reduced-motion: reduce){.hero,.late{animation:none}}
 @media (max-width:640px){
   body{padding:16px}
-  .sheet{padding:26px 24px 22px;min-height:calc(100vh - 32px)}
+  .sheet{padding:26px 24px 26px;min-height:0}
   .hug{width:96px}.logo{max-width:236px}.soon{font-size:28px;margin-top:18px}
   .claim{letter-spacing:.26em;word-spacing:.6em;margin-top:12px}
   .blocks{margin-top:28px}.row + .row{margin-top:20px}
