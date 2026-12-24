@@ -61,6 +61,7 @@ a:hover{color:#0956c6}
 .fld{width:100%;background:transparent;border:0;border-bottom:1px solid #9b9b92;padding:11px 0;
      color:#010101;font-family:inherit;font-size:12px;letter-spacing:.06em;min-height:44px}
 .fld::placeholder{color:#8e8e86;text-transform:uppercase;letter-spacing:.14em;font-size:10px}
+.area{display:block;margin-top:2px;resize:none;line-height:1.5;overflow:hidden}
 .side{display:flex;gap:12px;align-items:flex-end;margin-top:2px}
 .go{font-family:inherit;background:#010101;color:#d8d8d2;border:0;padding:14px 22px;
     text-transform:uppercase;letter-spacing:.2em;font-size:10px;min-height:44px;cursor:pointer;white-space:nowrap}
@@ -81,6 +82,7 @@ html.en .en-only{display:inline}
 .hero{animation:rise 1.15s cubic-bezier(.22,.9,.24,1) .85s both}
 .late{animation:appear .75s ease-out 1.65s both}
 @media (prefers-reduced-motion: reduce){.hero,.late{animation:none}}
+@media (min-width:641px){.fill{min-height:26px}}
 @media (max-width:640px){
   body{padding:16px}
   .sheet{padding:26px 24px 26px;min-height:0}
@@ -137,6 +139,7 @@ html.en .en-only{display:inline}
 <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.8"/><path d="M14.9 8.1h-1.5a2 2 0 0 0-2 2v10.6"/><path d="M9.4 13.1h4.6"/></svg>
 </a>
 </p>
+<p class="lbl meta"><a href="mailto:hello@abracitomiamor.com">hello@abracitomiamor.com</a></p>
 </div>
 </div>
 
@@ -144,8 +147,9 @@ html.en .en-only{display:inline}
 <div class="ser h"><span class="bg-only">Бъдете първи</span><span class="en-only">Be there first</span></div>
 <label class="lbl meta" for="email" style="display:block;margin-top:6px"><span class="bg-only">Специална оферта и покана за откриването.</span><span class="en-only">A special offer and your invitation to the opening party.</span></label>
 <input class="fld" id="name" name="name" type="text" required placeholder="Вашето име" autocomplete="name">
-<div class="side">
 <input class="fld" id="email" name="email" type="email" required placeholder="Вашият имейл" autocomplete="email">
+<div class="side">
+<textarea class="fld area" id="comments" name="comments" rows="1" maxlength="1000" placeholder="Коментари"></textarea>
 <button class="go" type="submit"><span class="bg-only">Запишете ме</span><span class="en-only">Sign me up</span></button>
 </div>
 <input type="hidden" name="_subject" value="Abracito — nuevo registro de apertura">
@@ -161,10 +165,12 @@ html.en .en-only{display:inline}
 
 <script>
 (function(){var h=document.documentElement,bs=[].slice.call(document.querySelectorAll(".lang button"));
-var ph={name:{bg:"Вашето име",en:"Your name"},email:{bg:"Вашият имейл",en:"Your email"}};
+var ph={name:{bg:"Вашето име",en:"Your name"},email:{bg:"Вашият имейл",en:"Your email"},comments:{bg:"Коментари",en:"Comments"}};
+var c=document.getElementById("comments");c.addEventListener("input",function(){c.style.height="auto";c.style.height=c.scrollHeight+"px";});
 function set(l){h.lang=l;h.classList.toggle("en",l==="en");
 document.getElementById("name").placeholder=ph.name[l];
 document.getElementById("email").placeholder=ph.email[l];
+c.placeholder=ph.comments[l];
 bs.forEach(function(b){b.classList.toggle("on",b.getAttribute("data-l")===l);});}
 bs.forEach(function(b){b.addEventListener("click",function(){set(b.getAttribute("data-l"));});});
 })();
